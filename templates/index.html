@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>All Posts</h2>
+
+  {% if posts %}
+    <div class="posts">
+      {% for post in posts %}
+        <article class="post">
+          <h3>{{ post.title }}</h3>
+          <p class="content">{{ post.content | nl2br }}</p>
+          <div class="post-actions">
+            <a class="btn" href="{{ url_for('edit', post_id=post.id) }}">Edit</a>
+            <form class="inline-form" action="{{ url_for('delete', post_id=post.id) }}" method="post" onsubmit="return confirm('Delete this post?');">
+              <button class="btn danger" type="submit">Delete</button>
+            </form>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No posts yet. <a href="{{ url_for('create') }}">Create the first post</a>.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Edit Post</h2>
+  <form action="{{ url_for('edit', post_id=post.id) }}" method="post" class="form">
+    <label for="title">Title</label>
+    <input id="title" name="title" value="{{ post.title }}" required>
+
+    <label for="content">Content</label>
+    <textarea id="content" name="content" rows="8">{{ post.content }}</textarea>
+
+    <div class="form-actions">
+      <button class="btn" type="submit">Save</button>
+      <a class="btn secondary" href="{{ url_for('index') }}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}
